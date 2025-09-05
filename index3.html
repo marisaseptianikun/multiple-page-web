@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Project — JP Contrast Site</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  
+  <style>
+:root{
+  --jp-red:#DC2626;
+  --ink:#111827;
+  --paper:#FFFFFF;
+  --muted:#6B7280;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Inter,Arial,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
+  line-height:1.6;
+}
+
+/* ====== NAVBAR ====== */
+.navwrap{
+  position:sticky; top:0; z-index:50;
+  background:var(--paper);
+  border-bottom:2px solid var(--jp-red);
+}
+.nav{
+  max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between;
+  padding:0.75rem 1rem; gap:1rem;
+}
+.brand{
+  display:flex; align-items:center; gap:.6rem; text-decoration:none;
+  color:var(--ink); font-weight:800; letter-spacing:.2px;
+}
+.brand-mark{
+  width:28px;height:28px;border-radius:999px;background:var(--jp-red);
+  box-shadow:0 0 0 4px rgba(220,38,38,.12);
+}
+.navlinks{
+  display:flex; gap:.25rem; align-items:center;
+}
+.navlinks a{
+  text-decoration:none; color:var(--ink);
+  padding:.55rem .9rem; border-radius:999px; font-weight:600;
+}
+.navlinks a:hover{background:rgba(220,38,38,.08)}
+.navlinks a.active{background:var(--jp-red); color:white}
+
+/* Mobile hamburger */
+#nav-toggle{display:none}
+.burger{
+  display:none; cursor:pointer; border:2px solid var(--ink); border-radius:10px; padding:.4rem .5rem;
+}
+.burger span{display:block; width:22px; height:2px; background:var(--ink); margin:4px 0}
+
+/* Responsive */
+@media (max-width: 780px){
+  .nav{flex-wrap:wrap}
+  .burger{display:block}
+  .navlinks{display:none; width:100%; flex-direction:column; align-items:stretch; padding:.5rem 0}
+  .navlinks a{border-radius:12px}
+  #nav-toggle:checked ~ .navlinks{display:flex}
+}
+
+/* ====== LAYOUT ====== */
+.container{max-width:1100px; margin:0 auto; padding:2rem 1rem}
+.hero{
+  display:grid; gap:1rem; align-items:center;
+  grid-template-columns: 1.2fr 1fr;
+}
+.hero h1{font-size:clamp(28px,4vw,44px); line-height:1.1; margin:.2rem 0}
+.lead{color:var(--muted); font-size:1.05rem}
+.cta{
+  display:inline-block; margin-top:1rem;
+  background:var(--jp-red); color:white; text-decoration:none; font-weight:700;
+  padding:.7rem 1rem; border-radius:12px;
+}
+.cardgrid{
+  display:grid; gap:1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.card{
+  border:1px solid #e5e7eb; border-radius:16px; padding:1rem;
+  box-shadow:0 4px 14px rgba(0,0,0,.04);
+}
+.card h3{margin:.4rem 0}
+
+/* Footer */
+footer{
+  padding:2rem 1rem; text-align:center; color:var(--muted);
+  border-top:1px dashed rgba(220,38,38,.35); margin-top:2rem;
+}
+
+/* Small decorative "hinomaru" divider */
+.hinomaru{
+  width:84px;height:84px;border-radius:999px;background:var(--jp-red); margin:1rem auto;
+  opacity:.1;
+}
+</style>
+  
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navwrap">
+    <div class="nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Marisa • Website</span>
+      </a>
+      <label for="nav-toggle" class="burger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </label>
+      <input type="checkbox" id="nav-toggle" hidden>
+      <nav class="navlinks">
+        <a href="index.html">Home</a>
+        <a href="index2.html">About Me</a>
+        <a href="index3.html">My Project</a>
+        <a href="index4.html">Maps</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Projects Page -->
+<section id="projects" class="page">
+    <h2>Proyek Saya</h2>
+    
+    <div class="project">
+        <p>Mengukur Benda.</p>
+        
+        <div class="media-container">
+            <div class="project-img">
+                <img src=".jpg" alt="">
+            </div>
+            <div class="project-video">
+                <video controls poster="thumbnail-.jpg">
+                    <source src="project-mengukur-benda.mp4" type="video/mp4">
+                    Browser Anda tidak mendukung tag video.
+                </video>
+            </div>
+        </div>
+    </div>
+    
+    <div class="project">
+        <p>IPAS | interaksi sosial.</p>
+        
+        <div class="media-container">
+            <div class="project-img">
+                <img src=".jpg" alt="">
+            </div>
+            <div class="project-video">
+                <video controls poster="thumbnail-.jpg">
+                    <source src="interaksi sosial.mp4" type="video/mp4">
+                    Browser Anda tidak mendukung tag video.
+                </video>
+            </div>
+        </div>
+    </div>
+
+      <article class="card">
+        <p>💫✨Draw Animation 2d</p>
+         <div class="project-video">
+                <video controls poster="thumbnail-.jpg">
+                    <source src="tutor animasi.mp4" type="video/mp4">
+                    Browser Anda tidak mendukung tag video.
+                </video>
+            </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>© 2025 Marisakun — Tema indo ver Jepang</footer>
+  <script>
+    (function(){
+      const here = location.pathname.split("/").pop() || "index.html";
+      document.querySelectorAll('.navlinks a').forEach(a=>{
+        if(a.getAttribute('href')===here){ a.classList.add('active'); }
+      });
+    })();
+  </script>
+</body>
+</html>
